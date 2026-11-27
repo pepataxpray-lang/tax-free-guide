@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax Free Guide</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5f8;
+  color: #102c46;
+}
+main {
+  max-width: 480px;
+  margin: auto;
+  padding: 20px;
+}
+header {
+  background: #102c46;
+  color: white;
+  padding: 35px 20px;
+  border-radius: 18px;
+  text-align: center;
+}
+.plane { font-size: 42px; }
+h1 { margin: 12px 0; }
+h2 { text-align: center; font-size: 21px; }
+button {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  margin: 12px 0;
+  background: white;
+  border: 1px solid #ccd6df;
+  border-radius: 12px;
+  color: #102c46;
+  font-size: 18px;
+  cursor: pointer;
+}
+button:hover { background: #e1edf5; }
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 30px;
+  line-height: 1.6;
+}
+#message {
+  text-align: center;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="plane">✈</div>
+    <h1>Tax Free Guide</h1>
+    <p>Barcelona · El Prat Airport</p>
+  </header>
+
+  <h2 id="heading">Select your language</h2>
+
+  <div id="languages">
+    <button onclick="selectLanguage('es')">🇪🇸 Español</button>
+    <button onclick="selectLanguage('en')">🇬🇧 English</button>
+    <button onclick="selectLanguage('fr')">🇫🇷 Français</button>
+    <button onclick="selectLanguage('zh')">🇨🇳 中文</button>
+  </div>
+
+  <section id="welcome" hidden>
+    <p id="message"></p>
+    <button id="back" onclick="goBack()">Back</button>
+  </section>
+
+  <footer id="notice">
+    Independent information guide.
+    Not an official customs website.
+  </footer>
+</main>
+
+<script>
+const translations = {
+  es: {
+    title: "Bienvenido",
+    message: "Bienvenido a Tax Free Guide. El cuestionario personalizado está en preparación.",
+    back: "Cambiar idioma",
+    notice: "Guía independiente e informativa. No es una página oficial de la AEAT."
+  },
+  en: {
+    title: "Welcome",
+    message: "Welcome to Tax Free Guide. The personalised questionnaire is under development.",
+    back: "Change language",
+    notice: "Independent information guide. Not an official customs website."
+  },
+  fr: {
+    title: "Bienvenue",
+    message: "Bienvenue sur Tax Free Guide. Le questionnaire personnalisé est en cours de développement.",
+    back: "Changer de langue",
+    notice: "Guide informatif indépendant. Ce site n'est pas un site officiel des douanes."
+  },
+  zh: {
+    title: "欢迎",
+    message: "欢迎使用退税指南。个性化问卷正在开发中。",
+    back: "切换语言",
+    notice: "独立信息指南，非海关官方网站。"
+  }
+};
+
+function selectLanguage(lang) {
+  const t = translations[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("heading").textContent = t.title;
+  document.getElementById("message").textContent = t.message;
+  document.getElementById("back").textContent = t.back;
+  document.getElementById("notice").textContent = t.notice;
+  document.getElementById("languages").hidden = true;
+  document.getElementById("welcome").hidden = false;
+}
+
+function goBack() {
+  document.documentElement.lang = "en";
+  document.getElementById("heading").textContent = "Select your language";
+  document.getElementById("notice").textContent = translations.en.notice;
+  document.getElementById("languages").hidden = false;
+  document.getElementById("welcome").hidden = true;
+}
+</script>
+</body>
+</html>
